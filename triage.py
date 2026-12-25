@@ -107,7 +107,7 @@ def run_triage(in_dir: Path, review_size: int) -> str:
                 "report_date": manifest.get("report_date"),
                 "leads": chunk,
                 "instructions": (
-                    "Разобрать каждый лид. Результат — одна строка в judgements.jsonl. "
+                    "Разобрать каждый лид с учётом .run/latest/rules_active.md. Результат — одна строка в judgements.jsonl. "
                     "Не перечитывать другие review-файлы."
                 ),
             }, ensure_ascii=False, indent=2),

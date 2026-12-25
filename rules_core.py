@@ -204,13 +204,14 @@ def check_r02(lead: dict, catalogs: dict) -> dict[str, Any]:
         return {"applies": False, "ok": True, "detail": "не рос. номер — R02 не применяется"}
 
     t = count_outgoing_touches(lead, catalogs)
-    ok = t["total"] >= 3 and t["out_calls"] >= 1 and t["tg_max_msgs"] >= 1
+    # Утверждено КЦ 05.10.2026: сообщение в любом канале засчитывается, Telegram/Max не обязателен.
+    ok = t["total"] >= 3 and t["out_calls"] >= 1
     return {
         "applies": True,
         "ok": ok,
         "touches": t,
         "detail": (
-            f"касаний {t['total']}/3 (звонки {t['out_calls']}, TG/Max {t['tg_max_msgs']})"
+            f"касаний {t['total']}/3 (звонки {t['out_calls']}, сообщения {t['tg_max_msgs'] + t['other_msgs']})"
             if not ok
             else "достаточно касаний"
         ),

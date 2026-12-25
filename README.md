@@ -11,6 +11,8 @@
 | `fetch.py` | Сбор фактов: лиды A/B/C, звонки, переписка, таймлайн, текст разговора |
 | `triage.py` | Детерминированный триаж (R02/R06), auto-лиды без LLM, компактные `review/` |
 | `rules_core.py` | Общая логика правил для triage |
+| `learned_rules.py` | Правила, утверждённые в chat31598 → `.run/latest/rules_active.md` при каждом `fetch.py` |
+| `references/learned_rules.md` | База этих правил, сведённая на 29.10.2026 |
 | `SKILL.md` | Пайплайн агента, бюджет контекста, суждение по review-пакетам |
 | `references/report_format.md` | Шаблон отчёта в chat31598 |
 | `references/field_rules.md` | Правила полей CRM, включая **ТегиКЦ** |
