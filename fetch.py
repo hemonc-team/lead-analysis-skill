@@ -41,6 +41,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import learned_rules
 from rules_core import is_service_contact
 
 log = logging.getLogger("lead_analysis_fetch")
@@ -783,6 +784,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR {exc}", file=sys.stderr)
         return 1
     print(summary)
+    print(learned_rules.write_active(bitrix_call, Path(args.out_dir)))
     return 0
 
 
